@@ -189,10 +189,5 @@ If you find WebExtractor useful and want to support the development of free and 
 
 ## License
 
-Free software for personal and research use. See LICENSE for details.
-
----
-
-## Contact
-
-For support or suggestions: [your@email.com]
+This project is licensed under the MIT License.  
+See the [LICENSE](./LICENSE) file for details.
