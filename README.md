@@ -1,6 +1,6 @@
 # WebExtractor
 
-**WebExtractor** is a modular Python application for macOS that analyzes the structure and content of any website (static, dynamic, WordPress, etc.), generating a detailed technical HTML report and a user-friendly AI-powered report. The app is designed to be easily extensible and features a modern, intuitive UI.
+**WebExtractor** is a modular Python application that analyzes the structure and content of any website (static, dynamic, WordPress, etc.), generating a detailed technical HTML report and a user-friendly AI-powered report. The app is designed to be easily extensible and features a modern, intuitive UI.
 
 ---
 
@@ -28,6 +28,7 @@ Do not use this tool to scrape or analyze websites without proper authorization 
 - One-click reset of all saved API keys from the AI Configuration page, with confirmation and feedback
 - Modular architecture, ready for future extensions (plugins)
 - Local configuration file
+- **Cross-platform:** works on macOS, Windows, and Linux (see installation notes below)
 - Fully tested on macOS
 
 ---
@@ -74,7 +75,7 @@ webextractor/
 - **pip** (Python package manager)
 - **Google Chrome** or **Chromium** (for dynamic site scraping with Selenium)
 - **ChromeDriver** (for Selenium, managed automatically)
-- **macOS** (tested on Ventura and later)
+- **macOS, Windows, or Linux** (see notes below)
 
 ### 2. Install Python dependencies
 
@@ -86,7 +87,10 @@ pip install -r requirements.txt
 
 ### 3. Requirements for dynamic scraping
 
-- **Google Chrome** must be installed on your system (https://www.google.com/chrome/)
+- **Google Chrome** (https://www.google.com/chrome/) or **Chromium** must be installed on your system.
+    - On **Windows**: Download and install Chrome from the official site.
+    - On **Linux**: Install with your package manager, e.g. `sudo apt install chromium-browser` or `sudo apt install google-chrome-stable`.
+    - On **macOS**: Download from the official site or use Homebrew.
 - **ChromeDriver** is managed automatically by webdriver-manager; no manual installation needed.
 
 ### 4. Start the app
@@ -99,10 +103,14 @@ python main.py
 
 ## Screenshot Troubleshooting
 
-- If screenshot generation fails or does not start, ensure Google Chrome is installed and up to date.
+- If screenshot generation fails or does not start, ensure Google Chrome or Chromium is installed and up to date.
 - webdriver-manager automatically downloads the correct ChromeDriver version.
 - If you use a non-standard OS or a very recent Chrome version, update both Chrome and Python packages (`pip install -U selenium webdriver-manager`).
-- For "cannot find Chrome binary" errors, make sure Chrome is in the system's default path.
+- For "cannot find Chrome binary" errors:
+    - **Windows:** Make sure Chrome is installed in the default location or is in your PATH.
+    - **Linux:** Ensure `google-chrome` or `chromium-browser` is in your PATH.
+    - **macOS:** Ensure Chrome is in `/Applications` or in your PATH.
+- If you encounter issues, check the console output for error messages about Chrome/Chromedriver.
 
 The app will be accessible in your browser at [http://localhost:5000](http://localhost:5000).
 
@@ -191,3 +199,8 @@ If you find WebExtractor useful and want to support the development of free and 
 
 This project is licensed under the MIT License.  
 See the [LICENSE](./LICENSE) file for details.
+
+---
+**Note:**  
+WebExtractor is cross-platform and works on macOS, Windows, and Linux.  
+It has been fully tested on macOS. For Windows and Linux, ensure Chrome/Chromium is installed and accessible in your system PATH. If you encounter issues with browser detection, consult the troubleshooting section above.
